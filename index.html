@@ -4,521 +4,385 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>حساب البضاعة والأرباح - لكل شريك بضاعة مستقلة</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="apple-touch-icon" href="./icon.svg">
-<style>
-  :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --primary: #0f172a;
-    --accent: #2563eb;
-    --accent-light: #eff6ff;
-    --green: #16a34a;
-    --green-bg: #f0fdf4;
-    --red: #dc2626;
-    --red-bg: #fef2f2;
-    --amber: #d97706;
-    --amber-bg: #fffbeb;
-    --purple: #7c3aed;
-    --purple-bg: #f5f3ff;
-    --border: #e2e8f0;
-    --text: #1e293b;
-    --muted: #64748b;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding-bottom: 95px;
-  }
-  header {
-    background: var(--primary);
-    color: #fff;
-    padding: 14px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  header h1 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-  }
-  .header-actions {
-    display: flex;
-    gap: 6px;
-  }
-  .btn-sm {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 5px 9px;
-    border-radius: 8px;
-    font-size: 11px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  .btn-sm:active { background: rgba(255,255,255,0.3); }
-
-  /* Month Selector Bar */
-  .month-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255,255,255,0.1);
-    padding: 6px 10px;
-    border-radius: 10px;
-  }
-  .month-bar label {
-    color: #cbd5e1;
-    font-size: 12px;
-    margin: 0;
-    white-space: nowrap;
-  }
-  .month-bar select {
-    flex: 1;
-    background: #1e293b;
-    color: #fff;
-    border: 1px solid #334155;
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .btn-new-month {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 14px;
-  }
-
-  /* Tabs */
-  .tabs {
-    display: flex;
-    background: var(--card);
-    border-radius: 12px;
-    padding: 4px;
-    margin-bottom: 14px;
-    border: 1px solid var(--border);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .tab-btn {
-    flex: 1;
-    padding: 9px 6px;
-    border: none;
-    background: transparent;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    border-radius: 9px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .tab-btn.active {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .card {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 15px;
-    margin-bottom: 14px;
-    border: 1px solid var(--border);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0 0 12px 0;
-    color: var(--primary);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Summary Grid */
-  .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  @media (min-width: 640px) {
-    .summary-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  .stat-box {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-  .stat-box.green { background: var(--green-bg); border-color: #bbf7d0; }
-  .stat-box.red { background: var(--red-bg); border-color: #fecaca; }
-  .stat-box.amber { background: var(--amber-bg); border-color: #fde68a; }
-  .stat-box.blue { background: var(--accent-light); border-color: #bfdbfe; }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 4px;
-    line-height: 1.3;
-  }
-  .stat-val {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--primary);
-  }
-  .stat-box.green .stat-val { color: var(--green); }
-  .stat-box.red .stat-val { color: var(--red); }
-  .stat-box.amber .stat-val { color: var(--amber); }
-  .stat-box.blue .stat-val { color: var(--accent); }
-
-  /* Partner Filter Pills */
-  .filter-pills {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-  }
-  .pill-btn {
-    background: #fff;
-    border: 1.5px solid var(--border);
-    color: var(--text);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pill-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  /* Partners List */
-  .partner-row {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 12px;
-    background: #f8fafc;
-  }
-  .partner-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .partner-name {
-    font-weight: 800;
-    font-size: 15px;
-    color: var(--primary);
-  }
-  .partner-sub {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .partner-stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-    background: #fff;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 12px;
-  }
-  @media (min-width: 640px) {
-    .partner-stats { grid-template-columns: repeat(3, 1fr); }
-  }
-  .partner-stats span { display: block; font-size: 10px; color: var(--muted); }
-  .partner-stats strong { font-size: 13px; }
-  .btn-add-partner {
-    background: var(--accent-light);
-    color: var(--accent);
-    border: 1px solid #bfdbfe;
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* Form Controls */
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  .form-group {
-    display: flex;
-    flex-direction: column;
-  }
-  .form-group.full { grid-column: 1 / -1; }
-  label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  input[type="text"], input[type="number"], input[type="month"], select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 9px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #fff;
-    color: var(--text);
-  }
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--accent);
-    background: #f8fafc;
-  }
-  input[readonly] {
-    background: #f1f5f9;
-    color: var(--muted);
-    font-weight: 700;
-  }
-
-  .checkbox-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  /* Items List */
-  .item-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .item-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 8px;
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 6px;
-    gap: 8px;
-  }
-  .item-name {
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--primary);
-  }
-  .owner-tag {
-    display: inline-block;
-    background: var(--purple-bg);
-    color: var(--purple);
-    border: 1px solid #ddd6fe;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    margin-top: 4px;
-  }
-  .item-badge {
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 20px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .badge-profit { background: var(--green-bg); color: var(--green); }
-  .badge-loss { background: var(--red-bg); color: var(--red); }
-
-  .item-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    font-size: 12px;
-    background: #f8fafc;
-    padding: 8px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-  }
-  .metric span { display: block; color: var(--muted); font-size: 10px; }
-  .metric strong { font-size: 13px; color: var(--text); }
-
-  .item-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-  }
-  .btn-edit, .btn-del, .btn-sell, .btn-items-link {
-    border: none;
-    padding: 6px 11px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-items-link { background: var(--purple-bg); color: var(--purple); }
-  .btn-sell { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
-  .btn-edit { background: var(--accent-light); color: var(--accent); }
-  .btn-del { background: var(--red-bg); color: var(--red); }
-
-  /* Log Items */
-  .log-item {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    background: #fff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .log-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .log-title { font-weight: 700; font-size: 14px; color: var(--primary); }
-  .log-amount { font-weight: 800; color: var(--green); font-size: 14px; text-align: left; }
-  .btn-print {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* Floating Add Button */
-  .fab {
-    position: fixed;
-    bottom: 18px;
-    left: 18px;
-    right: 18px;
-    max-width: 500px;
-    margin: 0 auto;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 13px;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 700;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-    cursor: pointer;
-    z-index: 40;
-  }
-
-  /* Modal */
-  .modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.6);
-    z-index: 100;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  @media (min-width: 640px) {
-    .modal-backdrop { align-items: center; }
-  }
-  .modal {
-    background: #fff;
-    width: 100%;
-    max-width: 500px;
-    border-radius: 20px 20px 0 0;
-    padding: 20px;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  @media (min-width: 640px) {
-    .modal { border-radius: 16px; }
-  }
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-  }
-  .modal-header h2 { margin: 0; font-size: 17px; }
-  .close-btn {
-    background: #f1f5f9;
-    border: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 18px;
-    cursor: pointer;
-  }
-  .btn-primary {
-    width: 100%;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    padding: 13px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 700;
-    margin-top: 14px;
-    cursor: pointer;
-  }
-  .note {
-    font-size: 12px;
-    color: var(--muted);
-    background: #f8fafc;
-    padding: 10px;
-    border-radius: 8px;
-    border-right: 3px solid var(--amber);
-    margin-top: 10px;
-    line-height: 1.5;
-  }
-  .search-bar {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    font-size: 14px;
-  }
-  .hidden { display: none !important; }
-
-  @media print {
-    header, .tabs, .fab, .header-actions, .no-print, .item-actions, .search-bar, .filter-pills { display: none !important; }
-    body { background: #fff; padding: 0; }
-    .card { box-shadow: none; border: 1px solid #ccc; }
-  }
-</style>
+<title>حساب البضاعة والأرباح - لكل شريك بضاعة</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iIzBmMTcyYSIvPjxwYXRoIGQ9Ik0yNTYgMTEyTDM4NCAxODBWMzMyTDI1NiA0MDBMMTI4IDMzMlYxODBMMjU2IDExMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwYTVmYSIgc3Ryb2tlLXdpZHRoPSIyNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjggMTgwTDI1NiAyNDhMMzg0IDE4ME0yNTYgMjQ4VjQwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMzY4IiBjeT0iMzY4IiByPSI3NiIgZmlsbD0iIzE2YTM0YSIvPjxwYXRoIGQ9Ik0zNjggMzMyVjQwNE0zMzIgMzY4SDQwNCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
+<style>:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --primary: #0f172a;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(37,99,235,0.2); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 95px;
+}
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header h1 { margin: 0; font-size: 17px; font-weight: 700; }
+.header-actions { display: flex; gap: 6px; }
+.btn-sm {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.month-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.month-bar label { color: #cbd5e1; font-size: 12px; margin: 0; white-space: nowrap; }
+.month-bar select {
+  flex: 1;
+  background: #1e293b;
+  color: #fff;
+  border: 1px solid #334155;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.btn-new-month {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 14px; }
+.tabs {
+  display: flex;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.tab-btn.active { background: var(--accent); color: #fff; }
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  color: var(--primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 640px) { .summary-grid { grid-template-columns: repeat(3, 1fr); } }
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.stat-box.green { background: var(--green-bg); border-color: #bbf7d0; }
+.stat-box.red { background: var(--red-bg); border-color: #fecaca; }
+.stat-box.amber { background: var(--amber-bg); border-color: #fde68a; }
+.stat-box.blue { background: var(--accent-light); border-color: #bfdbfe; }
+.stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.stat-val { font-size: 16px; font-weight: 800; color: var(--primary); }
+.stat-box.green .stat-val { color: var(--green); }
+.stat-box.red .stat-val { color: var(--red); }
+.stat-box.amber .stat-val { color: var(--amber); }
+.stat-box.blue .stat-val { color: var(--accent); }
+.filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+.pill-btn {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.partner-row {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+}
+.partner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.partner-name { font-weight: 800; font-size: 15px; color: var(--primary); }
+.partner-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.partner-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+@media (min-width: 640px) { .partner-stats { grid-template-columns: repeat(3, 1fr); } }
+.partner-stats span { display: block; font-size: 10px; color: var(--muted); }
+.partner-stats strong { font-size: 13px; }
+.btn-add-partner {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid #bfdbfe;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="number"], input[type="month"], select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+}
+input[readonly] { background: #f1f5f9; color: var(--muted); font-weight: 700; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; }
+.item-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 6px;
+  gap: 8px;
+}
+.item-name { font-weight: 700; font-size: 15px; color: var(--primary); }
+.owner-tag {
+  display: inline-block;
+  background: var(--purple-bg);
+  color: var(--purple);
+  border: 1px solid #ddd6fe;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+.item-badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+.badge-profit { background: var(--green-bg); color: var(--green); }
+.badge-loss { background: var(--red-bg); color: var(--red); }
+.item-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  font-size: 12px;
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.metric span { display: block; color: var(--muted); font-size: 10px; }
+.metric strong { font-size: 13px; }
+.item-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.btn-edit, .btn-del, .btn-sell, .btn-items-link {
+  border: none;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-items-link { background: var(--purple-bg); color: var(--purple); }
+.btn-sell { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+.btn-edit { background: var(--accent-light); color: var(--accent); }
+.btn-del { background: var(--red-bg); color: var(--red); }
+.log-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.log-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.log-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+.log-amount { font-weight: 800; color: var(--green); font-size: 14px; text-align: left; }
+.btn-print {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fab {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+  z-index: 40;
+}
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 100;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+@media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+.modal {
+  background: #fff;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@media (min-width: 640px) { .modal { border-radius: 16px; } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-header h2 { margin: 0; font-size: 17px; }
+.close-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 14px;
+  cursor: pointer;
+}
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  border-right: 3px solid var(--amber);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.search-bar {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.hidden { display: none !important; }
+@media print {
+  header, .tabs, .fab, .header-actions, .no-print, .item-actions, .search-bar, .filter-pills { display: none !important; }
+  body { background: #fff; padding: 0; }
+}</style>
 </head>
 <body>
 
@@ -526,30 +390,29 @@
   <div class="header-top">
     <h1>📦 حساب البضاعة والأرباح</h1>
     <div class="header-actions">
-      <button class="btn-sm" onclick="exportMonthCSV()">تصدير الشهر Excel</button>
-      <button class="btn-sm" onclick="window.print()">طباعة PDF</button>
+      <button type="button" class="btn-sm" data-action="export-csv">تصدير Excel</button>
+      <button type="button" class="btn-sm" data-action="print-page">طباعة PDF</button>
     </div>
   </div>
   <div class="month-bar">
     <label>📅 الشهر:</label>
-    <select id="monthSelect" onchange="switchMonth(this.value)"></select>
-    <button class="btn-new-month" onclick="openNewMonthModal()">+ شهر جديد</button>
+    <select id="monthSelect"></select>
+    <button type="button" class="btn-new-month" data-action="open-new-month">+ شهر جديد</button>
   </div>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" id="tab-dashboard" onclick="switchTab('dashboard')">📊 الشركاء والملخص</button>
-    <button class="tab-btn" id="tab-items" onclick="switchTab('items')">📋 بضاعة كل شريك (<span id="items-count">0</span>)</button>
-    <button class="tab-btn" id="tab-sales" onclick="switchTab('sales')">🧾 مبيعات الشهر (<span id="sales-count">0</span>)</button>
+    <button type="button" class="tab-btn active" id="tab-dashboard" data-tab="dashboard">📊 الشركاء والملخص</button>
+    <button type="button" class="tab-btn" id="tab-items" data-tab="items">📋 بضاعة كل شريك (<span id="items-count">0</span>)</button>
+    <button type="button" class="tab-btn" id="tab-sales" data-tab="sales">🧾 مبيعات الشهر (<span id="sales-count">0</span>)</button>
   </div>
 
-  <!-- TAB 1: PARTNERS & MONTHLY SUMMARY -->
   <div id="view-dashboard">
     <div class="card">
       <div class="card-title">
         <span>🤝 الشركاء وحساب بضاعة كل شريك (<span id="currentMonthLabel"></span>)</span>
-        <button class="btn-add-partner no-print" onclick="openPartnerModal()">+ إضافة شريك</button>
+        <button type="button" class="btn-add-partner no-print" data-action="open-partner">+ إضافة شريك</button>
       </div>
 
       <div id="partners-list"></div>
@@ -557,11 +420,11 @@
       <div class="form-grid" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:10px;">
         <div class="form-group">
           <label>تكاليف عامة مشتركة للشهر (إيجار، كهرباء...) (جنيه)</label>
-          <input type="number" id="generalCosts" step="any" oninput="saveMonthSettings()">
+          <input type="number" id="generalCosts" step="any">
         </div>
         <div class="form-group">
           <label>طريقة توزيع التكاليف العامة على الشركاء</label>
-          <select id="generalCostSplitMode" onchange="saveMonthSettings()">
+          <select id="generalCostSplitMode">
             <option value="equal">بالتساوي بين الشركاء</option>
             <option value="by_sales">حسب نسبة مبيعات بضاعة كل شريك</option>
             <option value="by_capital">حسب نسبة رأس مال كل شريك</option>
@@ -569,7 +432,7 @@
         </div>
       </div>
       <div class="checkbox-row">
-        <input type="checkbox" id="partnerBearsOwnLoss" onchange="saveMonthSettings()">
+        <input type="checkbox" id="partnerBearsOwnLoss">
         <label for="partnerBearsOwnLoss" style="margin:0; cursor:pointer;">في حالة خسارة بضاعة شريك يتحملها هو بالكامل من رأس ماله (ونسبتك من خسارته = 0)</label>
       </div>
     </div>
@@ -577,42 +440,15 @@
     <div class="card">
       <div class="card-title">💰 الإجمالي العام للشهر (كل الشركاء)</div>
       <div class="summary-grid">
-        <div class="stat-box">
-          <div class="stat-label">إجمالي رؤوس أموال الشركاء</div>
-          <div class="stat-val" id="sum-capital">0 ج</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">إجمالي شراء البضائع</div>
-          <div class="stat-val" id="sum-buy">0 ج</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">إجمالي المبيعات</div>
-          <div class="stat-val" id="sum-sell">0 ج</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">إجمالي التكاليف (إضافية + عامة)</div>
-          <div class="stat-val" id="sum-costs">0 ج</div>
-        </div>
-        <div class="stat-box green" id="box-net-profit">
-          <div class="stat-label">صافي ربح الشهر الكلي</div>
-          <div class="stat-val" id="sum-net-profit">0 ج</div>
-        </div>
-        <div class="stat-box blue">
-          <div class="stat-label">إجمالي نصيب الشركاء من الربح</div>
-          <div class="stat-val" id="sum-partners-profit">0 ج</div>
-        </div>
-        <div class="stat-box green">
-          <div class="stat-label">إجمالي نصيبك أنت من كل الشركاء</div>
-          <div class="stat-val" id="sum-my-total-profit">0 ج</div>
-        </div>
-        <div class="stat-box amber">
-          <div class="stat-label">إجمالي مستحقات الشركاء (رأس المال + الربح)</div>
-          <div class="stat-val" id="sum-all-due">0 ج</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">قيمة البضاعة المتبقية آخر الشهر</div>
-          <div class="stat-val" id="sum-rem-value">0 ج</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">إجمالي رؤوس أموال الشركاء</div><div class="stat-val" id="sum-capital">0 ج</div></div>
+        <div class="stat-box"><div class="stat-label">إجمالي شراء البضائع</div><div class="stat-val" id="sum-buy">0 ج</div></div>
+        <div class="stat-box"><div class="stat-label">إجمالي المبيعات</div><div class="stat-val" id="sum-sell">0 ج</div></div>
+        <div class="stat-box"><div class="stat-label">إجمالي التكاليف (إضافية + عامة)</div><div class="stat-val" id="sum-costs">0 ج</div></div>
+        <div class="stat-box green" id="box-net-profit"><div class="stat-label">صافي ربح الشهر الكلي</div><div class="stat-val" id="sum-net-profit">0 ج</div></div>
+        <div class="stat-box blue"><div class="stat-label">إجمالي نصيب الشركاء من الربح</div><div class="stat-val" id="sum-partners-profit">0 ج</div></div>
+        <div class="stat-box green"><div class="stat-label">إجمالي نصيبك أنت من كل الشركاء</div><div class="stat-val" id="sum-my-total-profit">0 ج</div></div>
+        <div class="stat-box amber"><div class="stat-label">إجمالي مستحقات الشركاء (رأس المال + الربح)</div><div class="stat-val" id="sum-all-due">0 ج</div></div>
+        <div class="stat-box"><div class="stat-label">قيمة البضاعة المتبقية آخر الشهر</div><div class="stat-val" id="sum-rem-value">0 ج</div></div>
       </div>
       <div class="note">
         <strong>كيف يُحسب كل شريك:</strong> كل صنف بضاعة مربوط بشريك محدد؛ أرباح مبيعات بضاعة الشريك تُقسم بينه وبينك حسب <strong>نسبة الشريك من ربح بضاعته</strong>، ويُضاف نصيبه إلى رأس ماله لمعرفة مستحقاته بدقة.
@@ -620,24 +456,22 @@
     </div>
   </div>
 
-  <!-- TAB 2: ITEMS GROUPED/FILTERED BY PARTNER -->
   <div id="view-items" class="hidden">
     <div class="filter-pills no-print" id="partnerFilterPills"></div>
-    <input type="text" class="search-bar" id="searchInput" placeholder="🔍 ابحث باسم البضاعة..." oninput="renderItems()">
+    <input type="text" class="search-bar" id="searchInput" placeholder="🔍 ابحث باسم البضاعة...">
     <div id="items-list"></div>
   </div>
 
-  <!-- TAB 3: SALES LOG -->
   <div id="view-sales" class="hidden">
     <div class="card">
       <div class="card-title">
         <span>🧾 سجل مبيعات الشهر</span>
-        <button class="btn-print no-print" onclick="window.print()">🖨️ طباعة / PDF</button>
+        <button type="button" class="btn-print no-print" data-action="print-page">🖨️ طباعة / PDF</button>
       </div>
       <div class="form-grid no-print" style="margin-bottom:12px; background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border);">
         <div class="form-group full">
           <label>اختر الصنف (موضح بجانبه اسم الشريك صاحب البضاعة)</label>
-          <select id="logItemSelect" onchange="autofillLogPrice()"></select>
+          <select id="logItemSelect"></select>
         </div>
         <div class="form-group">
           <label>الكمية المباعة</label>
@@ -652,7 +486,7 @@
           <input type="text" id="logNote" placeholder="مثال: فاتورة 15">
         </div>
         <div class="form-group full">
-          <button class="btn-primary" style="margin-top:4px;" onclick="recordSaleEntry()">+ تسجيل عملية بيع</button>
+          <button type="button" class="btn-primary" style="margin-top:4px;" data-action="record-sale">+ تسجيل عملية بيع</button>
         </div>
       </div>
       <div id="sales-log-list"></div>
@@ -660,14 +494,13 @@
   </div>
 </div>
 
-<button class="fab" onclick="openItemModal()">+ إضافة صنف بضاعة لشريك</button>
+<button type="button" class="fab" data-action="open-item">+ إضافة صنف بضاعة لشريك</button>
 
-<!-- MODAL: ADD / EDIT ITEM -->
 <div class="modal-backdrop" id="itemModal">
   <div class="modal">
     <div class="modal-header">
       <h2 id="itemModalTitle">إضافة صنف بضاعة</h2>
-      <button class="close-btn" onclick="closeModal('itemModal')">×</button>
+      <button type="button" class="close-btn" data-close="itemModal">×</button>
     </div>
     <input type="hidden" id="editItemIndex" value="-1">
     <div class="form-grid">
@@ -681,38 +514,37 @@
       </div>
       <div class="form-group">
         <label>الكمية المشتراة / المتاحة</label>
-        <input type="number" id="qtyBought" step="any" min="0" placeholder="0" oninput="previewItemCalc()">
+        <input type="number" id="qtyBought" step="any" min="0" placeholder="0">
       </div>
       <div class="form-group">
         <label>سعر شراء الوحدة (جنيه)</label>
-        <input type="number" id="buyPrice" step="any" min="0" placeholder="0" oninput="previewItemCalc()">
+        <input type="number" id="buyPrice" step="any" min="0" placeholder="0">
       </div>
       <div class="form-group">
         <label>الكمية المباعة هذا الشهر</label>
-        <input type="number" id="qtySold" step="any" min="0" placeholder="0" oninput="previewItemCalc()">
+        <input type="number" id="qtySold" step="any" min="0" placeholder="0">
       </div>
       <div class="form-group">
         <label>سعر بيع الوحدة (جنيه)</label>
-        <input type="number" id="sellPrice" step="any" min="0" placeholder="0" oninput="previewItemCalc()">
+        <input type="number" id="sellPrice" step="any" min="0" placeholder="0">
       </div>
       <div class="form-group full">
         <label>تكاليف إضافية على الصنف (نقل، تغليف...) (جنيه)</label>
-        <input type="number" id="extraCost" step="any" min="0" placeholder="0" oninput="previewItemCalc()">
+        <input type="number" id="extraCost" step="any" min="0" placeholder="0">
       </div>
     </div>
     <div class="note" id="livePreview" style="border-right-color: var(--accent);">
       المتبقي: <strong>0</strong> | صافي ربح الصنف: <strong>0 ج</strong> (0%)
     </div>
-    <button class="btn-primary" onclick="saveItem()">حفظ الصنف</button>
+    <button type="button" class="btn-primary" data-action="save-item">حفظ الصنف</button>
   </div>
 </div>
 
-<!-- MODAL: ADD / EDIT PARTNER -->
 <div class="modal-backdrop" id="partnerModal">
   <div class="modal">
     <div class="modal-header">
       <h2 id="partnerModalTitle">إضافة شريك</h2>
-      <button class="close-btn" onclick="closeModal('partnerModal')">×</button>
+      <button type="button" class="close-btn" data-close="partnerModal">×</button>
     </div>
     <input type="hidden" id="editPartnerIndex" value="-1">
     <div class="form-grid">
@@ -726,7 +558,7 @@
       </div>
       <div class="form-group">
         <label>نسبة الشريك من ربح بضاعته (%)</label>
-        <input type="number" id="partnerPctInput" step="any" min="0" max="100" placeholder="60" oninput="previewPartnerPct()">
+        <input type="number" id="partnerPctInput" step="any" min="0" max="100" placeholder="60">
       </div>
       <div class="form-group full">
         <label>نسبتك أنت من ربح بضاعة هذا الشريك (%)</label>
@@ -736,16 +568,15 @@
     <div class="note" style="border-right-color: var(--accent);">
       إذا كانت البضاعة ملكك بالكامل بدون شريك، أضف حساباً باسم <strong>"بضاعتي الخاصة"</strong> واجعل نسبة الربح <strong>100%</strong>.
     </div>
-    <button class="btn-primary" onclick="savePartner()">حفظ بيانات الشريك</button>
+    <button type="button" class="btn-primary" data-action="save-partner">حفظ بيانات الشريك</button>
   </div>
 </div>
 
-<!-- MODAL: NEW MONTH -->
 <div class="modal-backdrop" id="newMonthModal">
   <div class="modal">
     <div class="modal-header">
       <h2>فتح شهر جديد</h2>
-      <button class="close-btn" onclick="closeModal('newMonthModal')">×</button>
+      <button type="button" class="close-btn" data-close="newMonthModal">×</button>
     </div>
     <div class="form-grid">
       <div class="form-group full">
@@ -761,93 +592,57 @@
       <input type="checkbox" id="carryOverStock" checked>
       <label for="carryOverStock" style="margin:0; cursor:pointer;">ترحيل البضاعة المتبقية لكل شريك كرصيد افتتاحي للشهر الجديد</label>
     </div>
-    <button class="btn-primary" onclick="createNewMonth()">إنشاء الشهر والانتقال إليه</button>
+    <button type="button" class="btn-primary" data-action="create-month">إنشاء الشهر والانتقال إليه</button>
   </div>
 </div>
 
 <script>
-  const STORAGE_KEY = 'goods_profit_per_partner_v4';
-
-  const memoryFallback = {};
-  const safeStorage = {
-    getItem(k) {
-      try {
-        return window.localStorage.getItem(k);
-      } catch (e) {
-        return Object.prototype.hasOwnProperty.call(memoryFallback, k) ? memoryFallback[k] : null;
-      }
-    },
-    setItem(k, v) {
-      try {
-        window.localStorage.setItem(k, v);
-      } catch (e) {
-        memoryFallback[k] = String(v);
-      }
-    }
-  };
-
+(function() {
+  const STORAGE_KEY = 'goods_profit_per_partner_v7';
+  const memStore = {};
   let activePartnerFilter = 'ALL';
 
+  function readStorage(k) {
+    try { return window.localStorage.getItem(k); }
+    catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+  }
+  function writeStorage(k, v) {
+    try { window.localStorage.setItem(k, v); }
+    catch (e) { memStore[k] = String(v); }
+  }
   function getDefaultMonthKey() {
     const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    return `${y}-${m}`;
+    return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
   }
-
   function formatMonthArabic(ym) {
-    if (!ym || !ym.includes('-')) return ym;
+    if (!ym || !ym.includes('-')) return ym || '';
     const [y, m] = ym.split('-');
-    const months = [
-      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-    ];
-    const idx = parseInt(m, 10) - 1;
-    return `${months[idx] || m} ${y}`;
+    const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return (months[parseInt(m, 10) - 1] || m) + ' ' + y;
   }
-
-  function createEmptyMonthData(partners = null, items = null) {
-    const defaultPartners = partners || [
-      { id: 'p_1', name: 'الشريك الأول (أحمد)', capital: 100000, sharePct: 60 },
-      { id: 'p_2', name: 'الشريك الثاني (محمود)', capital: 50000, sharePct: 50 }
-    ];
-    const defaultItems = items || [
-      {
-        partnerId: defaultPartners[0].id,
-        name: 'مثال: قميص',
-        qtyBought: 100,
-        buyPrice: 150,
-        qtySold: 40,
-        sellPrice: 220,
-        extraCost: 500
-      }
-    ];
+  function createEmptyMonthData() {
+    const p1 = { id: 'p_1', name: 'الشريك الأول (أحمد)', capital: 100000, sharePct: 60 };
+    const p2 = { id: 'p_2', name: 'الشريك الثاني (محمود)', capital: 50000, sharePct: 50 };
     return {
-      partners: defaultPartners,
+      partners: [p1, p2],
       generalCosts: 0,
       generalCostSplitMode: 'equal',
       partnerBearsOwnLoss: true,
-      items: defaultItems,
+      items: [{ partnerId: p1.id, name: 'مثال: قميص', qtyBought: 100, buyPrice: 150, qtySold: 40, sellPrice: 220, extraCost: 500 }],
       salesLog: []
     };
   }
 
-  let appData = {
-    currentMonth: getDefaultMonthKey(),
-    months: {}
-  };
+  let appData = { currentMonth: getDefaultMonthKey(), months: {} };
 
   function loadApp() {
-    const raw = safeStorage.getItem(STORAGE_KEY);
+    const raw = readStorage(STORAGE_KEY);
     if (raw) {
-      try {
-        appData = JSON.parse(raw);
-      } catch (e) {}
+      try { appData = JSON.parse(raw); } catch (e) {}
     }
-    if (!appData.months || Object.keys(appData.months).length === 0) {
-      const defKey = getDefaultMonthKey();
-      appData.currentMonth = defKey;
-      appData.months = { [defKey]: createEmptyMonthData() };
+    if (!appData || !appData.months || Object.keys(appData.months).length === 0) {
+      const k = getDefaultMonthKey();
+      appData = { currentMonth: k, months: { [k]: createEmptyMonthData() } };
     }
     if (!appData.months[appData.currentMonth]) {
       appData.currentMonth = Object.keys(appData.months)[0];
@@ -856,30 +651,33 @@
     loadCurrentMonthUI();
   }
 
-  function persist() {
-    safeStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-  }
-
-  function getActiveMonth() {
-    return appData.months[appData.currentMonth];
-  }
-
+  function persist() { writeStorage(STORAGE_KEY, JSON.stringify(appData)); }
+  function getActiveMonth() { return appData.months[appData.currentMonth]; }
   function getPartnerById(m, pid) {
     return (m.partners || []).find(p => p.id === pid) || (m.partners && m.partners[0]) || { id: 'none', name: 'غير محدد', capital: 0, sharePct: 100 };
+  }
+  function fmt(n) {
+    const num = Number(n);
+    if (isNaN(num) || !isFinite(num)) return '0';
+    return Number(num.toFixed(2)).toLocaleString('en-US');
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
   function renderMonthDropdown() {
     const sel = document.getElementById('monthSelect');
+    if (!sel) return;
     sel.innerHTML = '';
-    const keys = Object.keys(appData.months).sort().reverse();
-    keys.forEach(k => {
+    Object.keys(appData.months).sort().reverse().forEach(k => {
       const opt = document.createElement('option');
       opt.value = k;
       opt.textContent = formatMonthArabic(k);
       if (k === appData.currentMonth) opt.selected = true;
       sel.appendChild(opt);
     });
-    document.getElementById('currentMonthLabel').textContent = formatMonthArabic(appData.currentMonth);
+    const lbl = document.getElementById('currentMonthLabel');
+    if (lbl) lbl.textContent = formatMonthArabic(appData.currentMonth);
   }
 
   function switchMonth(monthKey) {
@@ -909,24 +707,12 @@
     recalculateAll();
   }
 
-  function fmt(num) {
-    if (isNaN(num) || !isFinite(num)) return '0';
-    return Number(num.toFixed(2)).toLocaleString('en-US');
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[c]);
-  }
-
   function calcItemMetrics(item) {
     const qB = parseFloat(item.qtyBought) || 0;
     const pB = parseFloat(item.buyPrice) || 0;
     const qS = parseFloat(item.qtySold) || 0;
     const pS = parseFloat(item.sellPrice) || 0;
     const ext = parseFloat(item.extraCost) || 0;
-
     const totalBuy = qB * pB;
     const totalSell = qS * pS;
     const soldCostBase = qS * pB + ext;
@@ -934,7 +720,6 @@
     const roi = soldCostBase === 0 ? 0 : (netProfit / soldCostBase) * 100;
     const remQty = qB - qS;
     const remValue = remQty * pB;
-
     return { totalBuy, totalSell, soldCostBase, netProfit, roi, remQty, remValue, ext };
   }
 
@@ -942,32 +727,16 @@
     const m = getActiveMonth();
     const partners = m.partners || [];
     const items = m.items || [];
-
-    // Aggregate per partner
     const pStats = {};
     partners.forEach(p => {
       pStats[p.id] = {
-        partner: p,
-        itemCount: 0,
-        buy: 0,
-        sell: 0,
-        extra: 0,
-        grossItemProfit: 0,
-        remValue: 0,
-        allocatedGeneralCost: 0,
-        netProfit: 0,
-        partnerProfitShare: 0,
-        myProfitShare: 0,
-        due: 0,
-        cashOnHand: 0
+        partner: p, itemCount: 0, buy: 0, sell: 0, extra: 0,
+        grossItemProfit: 0, remValue: 0, allocatedGeneralCost: 0,
+        netProfit: 0, partnerProfitShare: 0, myProfitShare: 0, due: 0, cashOnHand: 0
       };
     });
 
-    let totalBuy = 0;
-    let totalSell = 0;
-    let totalExtra = 0;
-    let totalRemValue = 0;
-
+    let totalBuy = 0, totalSell = 0, totalExtra = 0, totalRemValue = 0;
     items.forEach(item => {
       const pid = (item.partnerId && pStats[item.partnerId]) ? item.partnerId : (partners[0] ? partners[0].id : null);
       const calc = calcItemMetrics(item);
@@ -975,7 +744,6 @@
       totalSell += calc.totalSell;
       totalExtra += calc.ext;
       totalRemValue += calc.remValue;
-
       if (pid && pStats[pid]) {
         pStats[pid].itemCount += 1;
         pStats[pid].buy += calc.totalBuy;
@@ -993,51 +761,37 @@
     partners.forEach(p => {
       const st = pStats[p.id];
       if (genCost > 0 && partners.length > 0) {
-        if (splitMode === 'by_sales' && totalSell > 0) {
-          st.allocatedGeneralCost = genCost * (st.sell / totalSell);
-        } else if (splitMode === 'by_capital' && totalCapAll > 0) {
-          st.allocatedGeneralCost = genCost * ((parseFloat(p.capital) || 0) / totalCapAll);
-        } else {
-          st.allocatedGeneralCost = genCost / partners.length;
-        }
+        if (splitMode === 'by_sales' && totalSell > 0) st.allocatedGeneralCost = genCost * (st.sell / totalSell);
+        else if (splitMode === 'by_capital' && totalCapAll > 0) st.allocatedGeneralCost = genCost * ((parseFloat(p.capital) || 0) / totalCapAll);
+        else st.allocatedGeneralCost = genCost / partners.length;
       }
-
       st.netProfit = st.grossItemProfit - st.allocatedGeneralCost;
       const pct = (parseFloat(p.sharePct) || 0) / 100;
       const myPct = 1 - pct;
-
       if (st.netProfit >= 0) {
         st.partnerProfitShare = st.netProfit * pct;
         st.myProfitShare = st.netProfit * myPct;
+      } else if (m.partnerBearsOwnLoss) {
+        st.partnerProfitShare = st.netProfit;
+        st.myProfitShare = 0;
       } else {
-        if (m.partnerBearsOwnLoss) {
-          st.partnerProfitShare = st.netProfit;
-          st.myProfitShare = 0;
-        } else {
-          st.partnerProfitShare = st.netProfit * pct;
-          st.myProfitShare = st.netProfit * myPct;
-        }
+        st.partnerProfitShare = st.netProfit * pct;
+        st.myProfitShare = st.netProfit * myPct;
       }
-
       const cap = parseFloat(p.capital) || 0;
       st.due = cap + st.partnerProfitShare;
       st.cashOnHand = cap - st.buy - st.extra - st.allocatedGeneralCost + st.sell;
     });
 
-    // Render Partners Cards
     const partnersListEl = document.getElementById('partners-list');
     partnersListEl.innerHTML = '';
-
-    let sumPartnersProfit = 0;
-    let sumMyTotalProfit = 0;
-    let sumAllDue = 0;
+    let sumPartnersProfit = 0, sumMyTotalProfit = 0, sumAllDue = 0;
 
     partners.forEach((p, idx) => {
       const st = pStats[p.id];
       sumPartnersProfit += st.partnerProfitShare;
       sumMyTotalProfit += st.myProfitShare;
       sumAllDue += st.due;
-
       const pct = parseFloat(p.sharePct) || 0;
       const myPct = 100 - pct;
 
@@ -1046,13 +800,13 @@
       div.innerHTML = `
         <div class="partner-header">
           <div>
-            <div class="partner-name">👤 ${escapeHtml(p.name)}</div>
+            <div class="partner-name">👤 ${esc(p.name)}</div>
             <div class="partner-sub">نسبة الشريك: <strong>${fmt(pct)}%</strong> | نسبتك من بضاعته: <strong>${fmt(myPct)}%</strong> | أصنافه: <strong>${st.itemCount}</strong></div>
           </div>
           <div class="item-actions no-print">
-            <button class="btn-items-link" onclick="viewPartnerGoods('${p.id}')">بضاعته (${st.itemCount})</button>
-            <button class="btn-edit" onclick="openPartnerModal(${idx})">تعديل</button>
-            <button class="btn-del" onclick="deletePartner(${idx})">حذف</button>
+            <button type="button" class="btn-items-link" data-action="view-partner-goods" data-pid="${esc(p.id)}">بضاعته (${st.itemCount})</button>
+            <button type="button" class="btn-edit" data-action="edit-partner" data-idx="${idx}">تعديل</button>
+            <button type="button" class="btn-del" data-action="del-partner" data-idx="${idx}">حذف</button>
           </div>
         </div>
         <div class="partner-stats">
@@ -1078,10 +832,7 @@
     document.getElementById('sum-sell').textContent = fmt(totalSell) + ' ج';
     document.getElementById('sum-costs').textContent = fmt(totalCosts) + ' ج';
     document.getElementById('sum-net-profit').textContent = fmt(totalNetProfit) + ' ج';
-
-    const profitBox = document.getElementById('box-net-profit');
-    profitBox.className = 'stat-box ' + (totalNetProfit >= 0 ? 'green' : 'red');
-
+    document.getElementById('box-net-profit').className = 'stat-box ' + (totalNetProfit >= 0 ? 'green' : 'red');
     document.getElementById('sum-partners-profit').textContent = fmt(sumPartnersProfit) + ' ج';
     document.getElementById('sum-my-total-profit').textContent = fmt(sumMyTotalProfit) + ' ج';
     document.getElementById('sum-all-due').textContent = fmt(sumAllDue) + ' ج';
@@ -1097,30 +848,18 @@
     }
   }
 
-  function viewPartnerGoods(partnerId) {
-    activePartnerFilter = partnerId;
-    switchTab('items');
-  }
-
   function renderPartnerFilterPills() {
     const m = getActiveMonth();
     const container = document.getElementById('partnerFilterPills');
     if (!container) return;
     const partners = m.partners || [];
     const items = m.items || [];
-
-    let html = `<button class="pill-btn ${activePartnerFilter === 'ALL' ? 'active' : ''}" onclick="setPartnerFilter('ALL')">الكل (${items.length})</button>`;
+    let html = `<button type="button" class="pill-btn ${activePartnerFilter === 'ALL' ? 'active' : ''}" data-filter="ALL">الكل (${items.length})</button>`;
     partners.forEach(p => {
       const cnt = items.filter(it => it.partnerId === p.id).length;
-      html += `<button class="pill-btn ${activePartnerFilter === p.id ? 'active' : ''}" onclick="setPartnerFilter('${p.id}')">👤 ${escapeHtml(p.name)} (${cnt})</button>`;
+      html += `<button type="button" class="pill-btn ${activePartnerFilter === p.id ? 'active' : ''}" data-filter="${esc(p.id)}">👤 ${esc(p.name)} (${cnt})</button>`;
     });
     container.innerHTML = html;
-  }
-
-  function setPartnerFilter(pid) {
-    activePartnerFilter = pid;
-    renderPartnerFilterPills();
-    renderItems();
   }
 
   function renderItems() {
@@ -1133,7 +872,7 @@
       .map((item, idx) => ({ item, idx }))
       .filter(({ item }) => {
         const matchPartner = activePartnerFilter === 'ALL' || item.partnerId === activePartnerFilter;
-        const matchSearch = item.name.toLowerCase().includes(q);
+        const matchSearch = String(item.name || '').toLowerCase().includes(q);
         return matchPartner && matchSearch;
       });
 
@@ -1151,8 +890,8 @@
       div.innerHTML = `
         <div class="item-header">
           <div>
-            <div class="item-name">${idx + 1}. ${escapeHtml(item.name)}</div>
-            <span class="owner-tag">👤 بضاعة: ${escapeHtml(owner.name)}</span>
+            <div class="item-name">${idx + 1}. ${esc(item.name)}</div>
+            <span class="owner-tag">👤 بضاعة: ${esc(owner.name)}</span>
           </div>
           <span class="item-badge ${isProfit ? 'badge-profit' : 'badge-loss'}">
             ربح: ${fmt(calc.netProfit)} ج (${fmt(calc.roi)}%)
@@ -1167,9 +906,9 @@
           <div class="metric"><span>تكاليف إضافية</span><strong>${fmt(item.extraCost)} ج</strong></div>
         </div>
         <div class="item-actions no-print">
-          <button class="btn-sell" onclick="quickSell(${idx})">+ بيع 1</button>
-          <button class="btn-edit" onclick="openItemModal(${idx})">تعديل</button>
-          <button class="btn-del" onclick="deleteItem(${idx})">حذف</button>
+          <button type="button" class="btn-sell" data-action="quick-sell" data-idx="${idx}">+ بيع 1</button>
+          <button type="button" class="btn-edit" data-action="edit-item" data-idx="${idx}">تعديل</button>
+          <button type="button" class="btn-del" data-action="del-item" data-idx="${idx}">حذف</button>
         </div>
       `;
       listEl.appendChild(div);
@@ -1181,16 +920,13 @@
       document.getElementById('tab-' + t).classList.toggle('active', t === tab);
       document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
     });
-    if (tab === 'items') {
-      renderPartnerFilterPills();
-      renderItems();
-    } else if (tab === 'sales') {
-      populateSaleSelect();
-      renderSalesLog();
-    }
+    if (tab === 'items') { renderPartnerFilterPills(); renderItems(); }
+    else if (tab === 'sales') { populateSaleSelect(); renderSalesLog(); }
   }
 
-  // Partner Modals
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
   function openPartnerModal(idx = -1) {
     const m = getActiveMonth();
     document.getElementById('editPartnerIndex').value = idx;
@@ -1207,7 +943,7 @@
       document.getElementById('partnerPctInput').value = 60;
     }
     previewPartnerPct();
-    document.getElementById('partnerModal').style.display = 'flex';
+    openModal('partnerModal');
   }
 
   function previewPartnerPct() {
@@ -1217,27 +953,18 @@
 
   function savePartner() {
     const name = document.getElementById('partnerName').value.trim();
-    if (!name) {
-      alert('اكتب اسم الشريك');
-      return;
-    }
+    if (!name) { alert('اكتب اسم الشريك'); return; }
     const capital = parseFloat(document.getElementById('partnerCapInput').value) || 0;
     const sharePct = parseFloat(document.getElementById('partnerPctInput').value) || 0;
     const idx = parseInt(document.getElementById('editPartnerIndex').value, 10);
     const m = getActiveMonth();
     if (!Array.isArray(m.partners)) m.partners = [];
-
     if (idx >= 0) {
       m.partners[idx].name = name;
       m.partners[idx].capital = capital;
       m.partners[idx].sharePct = sharePct;
     } else {
-      m.partners.push({
-        id: 'p_' + Date.now(),
-        name,
-        capital,
-        sharePct
-      });
+      m.partners.push({ id: 'p_' + Date.now(), name, capital, sharePct });
     }
     persist();
     recalculateAll();
@@ -1247,11 +974,8 @@
   function deletePartner(idx) {
     const m = getActiveMonth();
     const p = m.partners[idx];
-    if (m.partners.length <= 1) {
-      alert('يجب أن يوجد شريك واحد على الأقل.');
-      return;
-    }
-    if (confirm(`حذف الشريك "${p.name}"؟ (ستُحذف أيضاً الأصناف المرتبطة به في هذا الشهر)`)) {
+    if (m.partners.length <= 1) { alert('يجب أن يوجد شريك واحد على الأقل.'); return; }
+    if (confirm('حذف الشريك "' + p.name + '"؟ (ستُحذف أيضاً الأصناف المرتبطة به في هذا الشهر)')) {
       m.items = (m.items || []).filter(it => it.partnerId !== p.id);
       m.partners.splice(idx, 1);
       if (activePartnerFilter === p.id) activePartnerFilter = 'ALL';
@@ -1260,24 +984,17 @@
     }
   }
 
-  // Item Modals
   function openItemModal(idx = -1) {
     const m = getActiveMonth();
-    if (!m.partners || m.partners.length === 0) {
-      alert('أضف شريكاً أولاً قبل إضافة البضاعة.');
-      openPartnerModal();
-      return;
-    }
-
+    if (!m.partners || m.partners.length === 0) { openPartnerModal(); return; }
     const pSel = document.getElementById('itemPartnerSelect');
     pSel.innerHTML = '';
     m.partners.forEach(p => {
       const opt = document.createElement('option');
       opt.value = p.id;
-      opt.textContent = `${p.name} (نسبته: ${fmt(p.sharePct)}%)`;
+      opt.textContent = p.name + ' (نسبته: ' + fmt(p.sharePct) + '%)';
       pSel.appendChild(opt);
     });
-
     document.getElementById('editItemIndex').value = idx;
     if (idx >= 0 && m.items[idx]) {
       const it = m.items[idx];
@@ -1291,9 +1008,7 @@
       document.getElementById('extraCost').value = it.extraCost;
     } else {
       document.getElementById('itemModalTitle').textContent = 'إضافة صنف بضاعة لشريك';
-      if (activePartnerFilter !== 'ALL') {
-        pSel.value = activePartnerFilter;
-      }
+      if (activePartnerFilter !== 'ALL') pSel.value = activePartnerFilter;
       document.getElementById('itemName').value = '';
       document.getElementById('qtyBought').value = '';
       document.getElementById('buyPrice').value = '';
@@ -1302,35 +1017,26 @@
       document.getElementById('extraCost').value = '';
     }
     previewItemCalc();
-    document.getElementById('itemModal').style.display = 'flex';
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).style.display = 'none';
+    openModal('itemModal');
   }
 
   function previewItemCalc() {
-    const temp = {
+    const calc = calcItemMetrics({
       qtyBought: document.getElementById('qtyBought').value,
       buyPrice: document.getElementById('buyPrice').value,
       qtySold: document.getElementById('qtySold').value,
       sellPrice: document.getElementById('sellPrice').value,
       extraCost: document.getElementById('extraCost').value
-    };
-    const calc = calcItemMetrics(temp);
+    });
     document.getElementById('livePreview').innerHTML =
-      `المتبقي: <strong>${fmt(calc.remQty)}</strong> | صافي ربح الصنف: <strong>${fmt(calc.netProfit)} ج</strong> (${fmt(calc.roi)}%)`;
+      'المتبقي: <strong>' + fmt(calc.remQty) + '</strong> | صافي ربح الصنف: <strong>' + fmt(calc.netProfit) + ' ج</strong> (' + fmt(calc.roi) + '%)';
   }
 
   function saveItem() {
     const name = document.getElementById('itemName').value.trim();
-    if (!name) {
-      alert('من فضلك اكتب اسم البضاعة');
-      return;
-    }
-    const partnerId = document.getElementById('itemPartnerSelect').value;
+    if (!name) { alert('من فضلك اكتب اسم البضاعة'); return; }
     const itemObj = {
-      partnerId,
+      partnerId: document.getElementById('itemPartnerSelect').value,
       name,
       qtyBought: parseFloat(document.getElementById('qtyBought').value) || 0,
       buyPrice: parseFloat(document.getElementById('buyPrice').value) || 0,
@@ -1340,11 +1046,8 @@
     };
     const m = getActiveMonth();
     const idx = parseInt(document.getElementById('editItemIndex').value, 10);
-    if (idx >= 0) {
-      m.items[idx] = itemObj;
-    } else {
-      m.items.push(itemObj);
-    }
+    if (idx >= 0) m.items[idx] = itemObj;
+    else m.items.push(itemObj);
     persist();
     recalculateAll();
     closeModal('itemModal');
@@ -1355,22 +1058,15 @@
     const m = getActiveMonth();
     const it = m.items[idx];
     const owner = getPartnerById(m, it.partnerId);
-    if (it.qtySold < it.qtyBought || confirm('الكمية المباعة وصلت للكمية المتاحة. تسجيل بيع إضافي؟')) {
-      it.qtySold = (parseFloat(it.qtySold) || 0) + 1;
-      if (!Array.isArray(m.salesLog)) m.salesLog = [];
-      m.salesLog.unshift({
-        id: Date.now(),
-        date: new Date().toLocaleString('ar-EG'),
-        partnerName: owner.name,
-        itemName: it.name,
-        qty: 1,
-        price: parseFloat(it.sellPrice) || 0,
-        total: parseFloat(it.sellPrice) || 0,
-        note: 'بيع سريع'
-      });
-      persist();
-      recalculateAll();
-    }
+    it.qtySold = (parseFloat(it.qtySold) || 0) + 1;
+    if (!Array.isArray(m.salesLog)) m.salesLog = [];
+    m.salesLog.unshift({
+      id: Date.now(), date: new Date().toLocaleString('ar-EG'),
+      partnerName: owner.name, itemName: it.name, qty: 1,
+      price: parseFloat(it.sellPrice) || 0, total: parseFloat(it.sellPrice) || 0, note: 'بيع سريع'
+    });
+    persist();
+    recalculateAll();
   }
 
   function deleteItem(idx) {
@@ -1382,7 +1078,6 @@
     }
   }
 
-  // Sales Log
   function populateSaleSelect() {
     const m = getActiveMonth();
     const sel = document.getElementById('logItemSelect');
@@ -1396,7 +1091,7 @@
       opt.value = idx;
       const owner = getPartnerById(m, it.partnerId);
       const rem = (parseFloat(it.qtyBought) || 0) - (parseFloat(it.qtySold) || 0);
-      opt.textContent = `${it.name} [${owner.name}] (متبقي: ${fmt(rem)})`;
+      opt.textContent = it.name + ' [' + owner.name + '] (متبقي: ' + fmt(rem) + ')';
       sel.appendChild(opt);
     });
     autofillLogPrice();
@@ -1405,39 +1100,25 @@
   function autofillLogPrice() {
     const m = getActiveMonth();
     const idx = parseInt(document.getElementById('logItemSelect').value, 10);
-    if (!isNaN(idx) && m.items[idx]) {
-      document.getElementById('logPrice').value = m.items[idx].sellPrice || 0;
-    }
+    if (!isNaN(idx) && m.items[idx]) document.getElementById('logPrice').value = m.items[idx].sellPrice || 0;
   }
 
   function recordSaleEntry() {
     const m = getActiveMonth();
     const idx = parseInt(document.getElementById('logItemSelect').value, 10);
-    if (isNaN(idx) || !m.items[idx]) {
-      alert('اختر صنفاً أولاً');
-      return;
-    }
+    if (isNaN(idx) || !m.items[idx]) { alert('اختر صنفاً أولاً'); return; }
     const qty = parseFloat(document.getElementById('logQty').value) || 0;
     const price = parseFloat(document.getElementById('logPrice').value) || 0;
     const note = document.getElementById('logNote').value.trim();
-    if (qty <= 0) {
-      alert('أدخل كمية صحيحة');
-      return;
-    }
+    if (qty <= 0) { alert('أدخل كمية صحيحة'); return; }
     const item = m.items[idx];
     const owner = getPartnerById(m, item.partnerId);
     item.qtySold = (parseFloat(item.qtySold) || 0) + qty;
     item.sellPrice = price;
     if (!Array.isArray(m.salesLog)) m.salesLog = [];
     m.salesLog.unshift({
-      id: Date.now(),
-      date: new Date().toLocaleString('ar-EG'),
-      partnerName: owner.name,
-      itemName: item.name,
-      qty,
-      price,
-      total: qty * price,
-      note
+      id: Date.now(), date: new Date().toLocaleString('ar-EG'),
+      partnerName: owner.name, itemName: item.name, qty, price, total: qty * price, note
     });
     document.getElementById('logNote').value = '';
     document.getElementById('logQty').value = 1;
@@ -1455,59 +1136,38 @@
     el.innerHTML = m.salesLog.map((s, i) => `
       <div class="log-item">
         <div>
-          <div class="log-title">${escapeHtml(s.itemName)} × ${fmt(s.qty)} <span class="owner-tag">👤 ${escapeHtml(s.partnerName || '')}</span></div>
-          <div class="log-meta">${escapeHtml(s.date)} ${s.note ? '• ' + escapeHtml(s.note) : ''}</div>
+          <div class="log-title">${esc(s.itemName)} × ${fmt(s.qty)} <span class="owner-tag">👤 ${esc(s.partnerName || '')}</span></div>
+          <div class="log-meta">${esc(s.date)} ${s.note ? '• ' + esc(s.note) : ''}</div>
         </div>
         <div class="log-amount">
           ${fmt(s.total)} ج
-          <div class="log-meta no-print" style="cursor:pointer; color:var(--red);" onclick="deleteSaleEntry(${i})">حذف</div>
+          <div class="log-meta no-print" style="cursor:pointer; color:var(--red);" data-action="del-sale" data-idx="${i}">حذف</div>
         </div>
       </div>
     `).join('');
   }
 
-  function deleteSaleEntry(i) {
-    const m = getActiveMonth();
-    if (confirm('حذف هذه العملية من السجل؟')) {
-      m.salesLog.splice(i, 1);
-      persist();
-      recalculateAll();
-    }
-  }
-
-  // New Month & Carry-over
   function openNewMonthModal() {
     const [y, m] = appData.currentMonth.split('-').map(Number);
     const nextDate = new Date(y, m, 1);
-    const nextKey = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}`;
-    document.getElementById('newMonthValue').value = nextKey;
-    document.getElementById('newMonthModal').style.display = 'flex';
+    document.getElementById('newMonthValue').value = nextDate.getFullYear() + '-' + String(nextDate.getMonth() + 1).padStart(2, '0');
+    openModal('newMonthModal');
   }
 
   function createNewMonth() {
     const newKey = document.getElementById('newMonthValue').value;
-    if (!newKey) {
-      alert('اختر الشهر أولاً');
-      return;
-    }
+    if (!newKey) { alert('اختر الشهر أولاً'); return; }
     if (appData.months[newKey]) {
-      if (!confirm('هذا الشهر موجود بالفعل. هل تريد الانتقال إليه؟')) return;
       switchMonth(newKey);
       closeModal('newMonthModal');
       return;
     }
-
     const cur = getActiveMonth();
     const copyPartners = document.getElementById('carryOverPartners').checked;
     const copyStock = document.getElementById('carryOverStock').checked;
-
-    const newPartners = copyPartners
-      ? JSON.parse(JSON.stringify(cur.partners || []))
-      : [{ id: 'p_' + Date.now(), name: 'الشريك الأول', capital: 0, sharePct: 60 }];
-
+    const newPartners = copyPartners ? JSON.parse(JSON.stringify(cur.partners || [])) : [{ id: 'p_' + Date.now(), name: 'الشريك الأول', capital: 0, sharePct: 60 }];
     const validIds = new Set(newPartners.map(p => p.id));
     const fallbackId = newPartners[0].id;
-
     const newItems = [];
     if (copyStock && Array.isArray(cur.items)) {
       cur.items.forEach(it => {
@@ -1515,26 +1175,18 @@
         if (rem > 0) {
           newItems.push({
             partnerId: validIds.has(it.partnerId) ? it.partnerId : fallbackId,
-            name: it.name,
-            qtyBought: rem,
-            buyPrice: parseFloat(it.buyPrice) || 0,
-            qtySold: 0,
-            sellPrice: parseFloat(it.sellPrice) || 0,
-            extraCost: 0
+            name: it.name, qtyBought: rem, buyPrice: parseFloat(it.buyPrice) || 0,
+            qtySold: 0, sellPrice: parseFloat(it.sellPrice) || 0, extraCost: 0
           });
         }
       });
     }
-
     appData.months[newKey] = {
-      partners: newPartners,
-      generalCosts: 0,
+      partners: newPartners, generalCosts: 0,
       generalCostSplitMode: cur.generalCostSplitMode || 'equal',
       partnerBearsOwnLoss: cur.partnerBearsOwnLoss !== false,
-      items: newItems,
-      salesLog: []
+      items: newItems, salesLog: []
     };
-
     appData.currentMonth = newKey;
     activePartnerFilter = 'ALL';
     persist();
@@ -1545,53 +1197,78 @@
 
   function exportMonthCSV() {
     const m = getActiveMonth();
-    const monthTitle = formatMonthArabic(appData.currentMonth);
-    let csv = '﻿';
-    csv += `تقرير شهر: ${monthTitle}
+    let csv = '﻿تقرير شهر: ' + formatMonthArabic(appData.currentMonth) + '
 
-`;
-    csv += 'الشركاء
-';
-    csv += 'اسم الشريك,رأس المال,نسبة الشريك من ربح بضاعته %,نسبتك من بضاعته %
-';
-    (m.partners || []).forEach(p => {
-      csv += `"${p.name.replace(/"/g, '""')}",${p.capital},${p.sharePct}%,${100 - (parseFloat(p.sharePct)||0)}%
-`;
-    });
-    csv += '
-بضاعة كل شريك
-';
-    csv += 'م,الشريك صاحب البضاعة,اسم البضاعة,الكمية المتاحة,سعر الشراء,الكمية المباعة,سعر البيع,تكاليف إضافية,إجمالي الشراء,إجمالي البيع,صافي ربح الصنف,المتبقي
+م,الشريك صاحب البضاعة,اسم البضاعة,المتاح,سعر الشراء,المباع,سعر البيع,تكاليف إضافية,إجمالي الشراء,إجمالي البيع,صافي ربح الصنف,المتبقي
 ';
     (m.items || []).forEach((it, i) => {
       const calc = calcItemMetrics(it);
       const owner = getPartnerById(m, it.partnerId);
-      csv += `${i+1},"${owner.name.replace(/"/g, '""')}","${it.name.replace(/"/g, '""')}",${it.qtyBought},${it.buyPrice},${it.qtySold},${it.sellPrice},${it.extraCost},${calc.totalBuy},${calc.totalSell},${calc.netProfit},${calc.remQty}
+      csv += `${i+1},"${owner.name}","${it.name}",${it.qtyBought},${it.buyPrice},${it.qtySold},${it.sellPrice},${it.extraCost},${calc.totalBuy},${calc.totalSell},${calc.netProfit},${calc.remQty}
 `;
     });
-
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `حساب_بضاعة_الشركاء_${appData.currentMonth}.csv`;
+    a.download = 'حساب_بضاعة_الشركاء_' + appData.currentMonth + '.csv';
     a.click();
     URL.revokeObjectURL(url);
   }
 
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
+  document.addEventListener('click', function(e) {
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab')); return; }
+    const filterBtn = e.target.closest('[data-filter]');
+    if (filterBtn) {
+      activePartnerFilter = filterBtn.getAttribute('data-filter');
+      renderPartnerFilterPills();
+      renderItems();
+      return;
+    }
+    const closeBtn = e.target.closest('[data-close]');
+    if (closeBtn) { closeModal(closeBtn.getAttribute('data-close')); return; }
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const act = actionEl.getAttribute('data-action');
+    const idx = parseInt(actionEl.getAttribute('data-idx') || '-1', 10);
 
-  
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadApp);
-  } else {
-    loadApp();
-  }
+    if (act === 'open-partner') openPartnerModal(-1);
+    else if (act === 'edit-partner') openPartnerModal(idx);
+    else if (act === 'del-partner') deletePartner(idx);
+    else if (act === 'save-partner') savePartner();
+    else if (act === 'view-partner-goods') { activePartnerFilter = actionEl.getAttribute('data-pid'); switchTab('items'); }
+    else if (act === 'open-item') openItemModal(-1);
+    else if (act === 'edit-item') openItemModal(idx);
+    else if (act === 'del-item') deleteItem(idx);
+    else if (act === 'save-item') saveItem();
+    else if (act === 'quick-sell') quickSell(idx);
+    else if (act === 'record-sale') recordSaleEntry();
+    else if (act === 'del-sale') {
+      const m = getActiveMonth();
+      if (idx >= 0 && m.salesLog) { m.salesLog.splice(idx, 1); persist(); recalculateAll(); }
+    }
+    else if (act === 'open-new-month') openNewMonthModal();
+    else if (act === 'create-month') createNewMonth();
+    else if (act === 'export-csv') exportMonthCSV();
+    else if (act === 'print-page') window.print();
+  });
 
+  document.addEventListener('change', function(e) {
+    if (e.target.id === 'monthSelect') switchMonth(e.target.value);
+    else if (e.target.id === 'generalCosts' || e.target.id === 'generalCostSplitMode' || e.target.id === 'partnerBearsOwnLoss') saveMonthSettings();
+    else if (e.target.id === 'logItemSelect') autofillLogPrice();
+  });
+
+  document.addEventListener('input', function(e) {
+    if (e.target.id === 'generalCosts') saveMonthSettings();
+    else if (e.target.id === 'searchInput') renderItems();
+    else if (e.target.id === 'partnerPctInput') previewPartnerPct();
+    else if (['qtyBought','buyPrice','qtySold','sellPrice','extraCost'].includes(e.target.id)) previewItemCalc();
+  });
+
+  loadApp();
+})();
 </script>
 </body>
 </html>
